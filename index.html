@@ -345,7 +345,7 @@ select.fs{padding:5px 9px;border:1px solid var(--bd);border-radius:7px;font-size
       <div class="sg">
         <div class="sc s-bl"><div class="sl">Нийт яаралтай</div><div class="sv bl">83</div></div>
         <div class="sc s-rd"><div class="sl">Хэтэрсэн</div><div class="sv rd">12</div><div class="ss">Яаралтай дэмжлэг</div></div>
-        <div class="sc s-am"><div class="sl">Энэ 7 хоногт</div><div class="sv am">0</div><div class="ss">10.06–10.13</div></div>
+        <div class="sc s-am"><div class="sl">Энэ 7 хоногт</div><div class="sv am">0</div><div class="ss" id="dash-week-range">10.06–10.13</div></div>
         <div class="sc s-tl"><div class="sl">Дууссан</div><div class="sv tl">21</div><div class="ss">100% гүйцэтгэлтэй</div></div>
       </div>
       <div class="fb">
@@ -400,121 +400,40 @@ select.fs{padding:5px 9px;border:1px solid var(--bd);border-radius:7px;font-size
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
         <div>
           <div style="font-size:12px;color:var(--gy);margin-bottom:3px">7 хоногийн тайлан</div>
-          <div style="font-size:19px;font-weight:700;color:var(--nv)">2026.10.06 — 2026.10.13</div>
+          <div id="weekly-title-range" style="font-size:19px;font-weight:700;color:var(--nv)">2026.10.06 — 2026.10.13</div>
         </div>
         <div style="font-size:12px;color:var(--gy);background:var(--lt);padding:6px 14px;border-radius:8px;font-family:'JetBrains Mono',monospace">Даваа — Ням</div>
       </div>
-      <div class="sg">
-        <div class="sc s-am"><div class="sl">7 хоногт дуусах</div><div class="sv am">11</div><div class="ss">Да, Мя, Лх, Пү, Ба, Бя, Ня</div></div>
-        <div class="sc s-rd"><div class="sl">Хугацаа хэтэрсэн</div><div class="sv rd">101</div><div class="ss">Хэтэрсэн ажлууд</div></div>
-        <div class="sc s-bl"><div class="sl">Нийт нээлттэй</div><div class="sv bl">73</div><div class="ss">Хэрэгжиж байгаа + Эхлээгүй</div></div>
-        <div class="sc s-gn"><div class="sl">Дууссан нийт</div><div class="sv gn">247</div><div class="ss">Ажлын санд</div></div>
+      <div id="weekly-stats" class="sg">
+        <div class="sc s-am"><div class="sl">7 хоногт дуусах</div><div class="sv am" id="wk-stat-due">–</div><div class="ss">Да, Мя, Лх, Пү, Ба, Бя, Ня</div></div>
+        <div class="sc s-rd"><div class="sl">Хугацаа хэтэрсэн</div><div class="sv rd" id="wk-stat-ov">–</div><div class="ss">Хэтэрсэн ажлууд</div></div>
+        <div class="sc s-bl"><div class="sl">Нийт нээлттэй</div><div class="sv bl" id="wk-stat-open">–</div><div class="ss">Хэрэгжиж байгаа + Эхлээгүй</div></div>
+        <div class="sc s-gn"><div class="sl">Дууссан нийт</div><div class="sv gn" id="wk-stat-done">–</div><div class="ss">Ажлын санд</div></div>
       </div>
       <div class="sl2">Өдрөөр харах — дуусах огноогоор</div>
-      <div class="days">
-        <div class="dc today">
-          <div class="dh"><div class="ddn">Даваа</div><div class="ddd">11</div></div>
-          <div class="db">
-            <span class="dchip am">ID:11 · Эрдэнэс Монгол → Баялгийн сан</span>
-            <span class="dchip bl">ID:119 · Францын Элчин сайд (Гадаад)</span>
-            <span class="dchip bl">ID:120 · НҮБ Хүний эрхийн Дээд комиссар</span>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Мягмар</div><div class="ddd">12</div></div>
-          <div class="db">
-            <span class="dchip am">ID:117 · Нийгмийн эрүүл мэндийн шинэчлэл</span>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Лхагва</div><div class="ddd">13</div></div>
-          <div class="db">
-            <span class="dchip am">ID:72 · Google Chromebook үйлдвэр</span>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Пүрэв</div><div class="ddd">14</div></div>
-          <div class="db">
-            <span class="dchip am">ID:96 · Телемедицин зайн оношилгоо</span>
-            <span class="dchip am">ID:112 · Бүсчилсэн байдлаар орон нутагт</span>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Баасан</div><div class="ddd">15</div></div>
-          <div class="db">
-            <span class="dchip gn">ID:70 · ШУТ-ийн хуулийн нэмэлт — Дууссан</span>
-            <span class="dchip am">ID:77 · Эрүүл мэндийн цахим шилжилт</span>
-            <span class="dchip am">ID:94 · Эрүүл мэндийн эмийн чөлөөлт</span>
-            <span class="dchip am">ID:97 · Ипотек тогтолцооны судалгаа</span>
-            <span class="dchip am">ID:100 · Чөлөөлье — Төрийн санхүүгийн</span>
-            <span class="dchip am">ID:101 · МЕГА төслүүдийн бэлтгэл ажил</span>
-            <span class="dchip am">ID:114 · Хөдөлмөр нийгмийн түншлэл</span>
-          </div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Бямба</div><div class="ddd">16</div></div>
-          <div class="db"><div class="dem">Дуусах ажил байхгүй</div></div>
-        </div>
-        <div class="dc">
-          <div class="dh"><div class="ddn">Ням</div><div class="ddd">17</div></div>
-          <div class="db"><div class="dem">Дуусах ажил байхгүй</div></div>
-        </div>
-      </div>
+      <div id="weekly-days" class="days"></div>
       <div class="two">
         <div>
-          <div class="sl2">Энэ 7 хоногт дуусах ажлууд (5)</div>
+          <div class="sl2" id="wk-due-heading">Энэ 7 хоногт дуусах ажлууд</div>
           <div class="card">
-            <div class="ch"><span class="ct2">Долоо хоногийн ажлын жагсаалт</span><span class="cm">2026.10.06 — 2026.10.13</span></div>
+            <div class="ch"><span class="ct2">Долоо хоногийн ажлын жагсаалт</span><span id="weekly-list-range" class="cm">2026.10.06 — 2026.10.13</span></div>
             <div class="tw"><table id="wk-table"></table></div>
           </div>
-          <div class="sl2" style="margin-top:4px">Хугацаа хэтэрсэн ажлууд (2)</div>
+          <div class="sl2" id="wk-ov-heading" style="margin-top:4px">Хугацаа хэтэрсэн ажлууд</div>
           <div class="card" style="border-color:#fca5a5">
-            <div class="ch" style="background:#fff5f5"><span class="ct2" style="color:#b91c1c">Хэтэрсэн ажлууд</span><span class="cm" style="color:#b91c1c">Өнөөдрийн байдлаар 3 ажил</span></div>
+            <div class="ch" style="background:#fff5f5"><span class="ct2" style="color:#b91c1c">Хэтэрсэн ажлууд</span><span id="wk-ov-sub" class="cm" style="color:#b91c1c">Өнөөдрийн байдлаар</span></div>
             <div class="tw"><table id="wk-over-table"></table></div>
           </div>
         </div>
         <div>
           <div class="sl2">Зөвлөхүүдийн ачаалал (энэ долоо хоногт)</div>
           <div class="card">
-            <div class="ch"><span class="ct2">Энэ долоо хоногт</span><span class="cm">3 зөвлөх</span></div>
-            <div>
-              <div class="ar">
-                <div class="aa" style="background:#2563eb">TS</div>
-                <div style="flex:1;min-width:0">
-                  <div class="an">Tengis Sukhee</div>
-                  <div class="ac">17 ажил · 9 дууссан · 1 хэтэрсэн · 47% дундаж</div>
-                  <div class="abar"><div class="afill" style="width:43%;background:#2563eb"></div></div>
-                </div>
-                <div class="anum">4</div>
-              </div>
-              <div class="ar">
-                <div class="aa" style="background:#ea580c">NG</div>
-                <div style="flex:1;min-width:0">
-                  <div class="an">Nomin Ganbaatar</div>
-                  <div class="ac">11 ажил · 0 дууссан · 1 хэтэрсэн · 18% дундаж</div>
-                  <div class="abar"><div class="afill" style="width:50%;background:#ea580c"></div></div>
-                </div>
-                <div class="anum">1</div>
-              </div>
-              <div class="ar">
-                <div class="aa" style="background:#dc2626">EG</div>
-                <div style="flex:1;min-width:0">
-                  <div class="an">Erdenetuya Ganbold</div>
-                  <div class="ac">14 ажил · 2 дууссан · 1 хэтэрсэн · 42% дундаж</div>
-                  <div class="abar"><div class="afill" style="width:70%;background:#dc2626"></div></div>
-                </div>
-                <div class="anum">1</div>
-              </div>
-            </div>
+            <div class="ch"><span class="ct2">Энэ долоо хоногт</span><span id="wk-adv-count" class="cm">– зөвлөх</span></div>
+            <div id="wk-adv-list"></div>
           </div>
           <div class="sl2" style="margin-top:4px">Товч дүгнэлт</div>
           <div class="card">
-            <div class="sbox">
-              <p style="margin-bottom:7px">Энэ долоо хоногт <strong>14 ажил</strong> дуусах хуваарьтай.</p>
-              <p style="margin-bottom:7px"><strong>Баасан (05.15)</strong>-нд 7 ажил дуусна — хамгийн их ачаалалтай өдөр.</p>
-              <p style="margin-bottom:7px"><strong class="rd">20 ажил хугацаа хэтэрсэн</strong> — шуурхай анхаарал шаардлагатай.</p>
-              <p>Нийт ажлын тоо <strong>403</strong> болж нэмэгдлээ — 247 дууссан (61%). <strong>Batkhuu Otgon</strong> 5 ажил бүгд хэтэрсэн.</p>
-            </div>
+            <div id="wk-summary" class="sbox"></div>
           </div>
         </div>
       </div>
@@ -1234,7 +1153,7 @@ function renderDashboard(){
   document.getElementById('dash-urg-stats').innerHTML=`
     <div class="sc s-bl"><div class="sl">Нийт яаралтай ажил</div><div class="sv bl">${urgTotal}</div><div class="ss">Яаралтай чиглэлд бүртгэлтэй</div></div>
     <div class="sc s-rd"><div class="sl">Хугацаа хэтэрсэн</div><div class="sv rd">${urgOver}</div><div class="ss">${urgOverPct}% нийт яаралтай</div></div>
-    <div class="sc s-am"><div class="sl">Энэ 7 хоногт</div><div class="sv am">${urgWeek}</div><div class="ss">10.06–10.13 дуусах</div></div>
+    <div class="sc s-am"><div class="sl">Энэ 7 хоногт</div><div class="sv am">${urgWeek}</div><div class="ss" id="urg-week-range">10.06–10.13 дуусах</div></div>
     <div class="sc s-tl"><div class="sl">Дууссан</div><div class="sv tl">${urgDone}</div><div class="ss">${urgDonePct}% нийт яаралтай</div></div>`;
 
   // Хоёр эхийн ажлуудыг нийлүүлж харуулах
@@ -1687,8 +1606,62 @@ function renderMyWork(){
 
 // WEEKLY
 function buildWeekly(){
+  // Compute current week Mon–Sun
+  const now=new Date(); now.setHours(0,0,0,0);
+  const dow=now.getDay(); // 0=Sun
+  const diffMon=dow===0?-6:1-dow;
+  const mon=new Date(now); mon.setDate(now.getDate()+diffMon);
+  const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+  const fmt=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  const fmtShort=d=>`${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  const rangeStr=`${fmt(mon)} — ${fmt(sun)}`;
+  const rangeShort=`${fmtShort(mon)}–${fmtShort(sun)}`;
+  if(document.getElementById('weekly-title-range')) document.getElementById('weekly-title-range').textContent=rangeStr;
+  if(document.getElementById('weekly-list-range')) document.getElementById('weekly-list-range').textContent=rangeStr;
+  if(document.getElementById('dash-week-range')) document.getElementById('dash-week-range').textContent=rangeShort;
+  if(document.getElementById('urg-week-range')) document.getElementById('urg-week-range').textContent=rangeShort+' дуусах';
+
+  // Stats from TASKS
   const wk=TASKS.filter(t=>t.wk);
   const ov=TASKS.filter(t=>t.ov);
+  const openTasks=TASKS.filter(t=>t.s==='Хэрэгжиж байгаа'||t.s==='Эхлээгүй');
+  const doneTasks=TASKS.filter(t=>t.s==='Дууссан');
+  if(document.getElementById('wk-stat-due')) document.getElementById('wk-stat-due').textContent=wk.length;
+  if(document.getElementById('wk-stat-ov')) document.getElementById('wk-stat-ov').textContent=ov.length;
+  if(document.getElementById('wk-stat-open')) document.getElementById('wk-stat-open').textContent=openTasks.length;
+  if(document.getElementById('wk-stat-done')) document.getElementById('wk-stat-done').textContent=doneTasks.length;
+
+  // Build daily view
+  const dayNames=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+  const catColor={'АА':'am','ЗГ':'am','ЗГХЭГ':'bl','УИХ':'bl','АХ':'tl','':'am'};
+  const todayNum=now.getDay(); // 0=Sun
+  let daysHtml='';
+  for(let i=0;i<7;i++){
+    const d=new Date(mon); d.setDate(mon.getDate()+i);
+    const dIdx=d.getDay(); // 0=Sun
+    const dName=dayNames[dIdx];
+    const dNum=d.getDate();
+    const dStr=fmt(d);
+    const isToday=d.getTime()===now.getTime();
+    const dayTasks=TASKS.filter(t=>t.due===dStr&&t.s!=='Дууссан');
+    let chips='';
+    if(dayTasks.length===0){
+      chips='<div class="dem">Дуусах ажил байхгүй</div>';
+    } else {
+      chips=dayTasks.slice(0,8).map(t=>{
+        const cc=catColor[t.c]||'am';
+        const name=t.n.length>28?t.n.slice(0,28)+'…':t.n;
+        return `<span class="dchip ${cc}">ID:${t.id} · ${name}</span>`;
+      }).join('');
+    }
+    daysHtml+=`<div class="dc${isToday?' today':''}">
+      <div class="dh"><div class="ddn">${dName}</div><div class="ddd">${dNum}</div></div>
+      <div class="db">${chips}</div>
+    </div>`;
+  }
+  if(document.getElementById('weekly-days')) document.getElementById('weekly-days').innerHTML=daysHtml;
+
+  // Tables
   let h='<thead><tr><th>#</th><th>Ажлын нэр</th><th>Хариуцагч</th><th>Дуусах</th><th>Гүйцэтгэл</th><th>Төлөв</th></tr></thead><tbody>';
   wk.forEach(t=>{
     h+=`<tr><td class="ic">${t.id}</td><td><div class="tn">${t.n}</div><div class="tc">${t.c}</div></td><td style="font-size:11px">${t.o}</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px" class="dt-n">${t.due}</td><td>${pbar(t.pg)}</td><td>${sbadge(t.s)}</td></tr>`;
@@ -1699,6 +1672,53 @@ function buildWeekly(){
     h2+=`<tr><td class="ic">${t.id}</td><td><div class="tn">${t.n}</div><div class="tc">${t.c}</div></td><td style="font-size:11px">${t.o}</td><td style="font-family:'JetBrains Mono',monospace;font-size:11px" class="dt-o">${t.due}</td><td>${pbar(t.pg)}</td><td><span class="badge b-o">Хэтэрсэн</span></td></tr>`;
   });
   document.getElementById('wk-over-table').innerHTML=h2+'</tbody>';
+  if(document.getElementById('wk-due-heading')) document.getElementById('wk-due-heading').textContent=`Энэ 7 хоногт дуусах ажлууд (${wk.length})`;
+  if(document.getElementById('wk-ov-heading')) document.getElementById('wk-ov-heading').textContent=`Хугацаа хэтэрсэн ажлууд (${ov.length})`;
+  if(document.getElementById('wk-ov-sub')) document.getElementById('wk-ov-sub').textContent=`Өнөөдрийн байдлаар ${ov.length} ажил`;
+
+  // Advisors with weekly tasks
+  const advColors=['#2563eb','#ea580c','#dc2626','#16a34a','#9333ea','#0891b2','#b45309','#be185d','#4f46e5','#059669'];
+  const advMap={};
+  TASKS.forEach(t=>{
+    if(!t.o) return;
+    if(!advMap[t.o]) advMap[t.o]={name:t.o,total:0,wk:0,ov:0,done:0,pctSum:0};
+    advMap[t.o].total++;
+    if(t.wk) advMap[t.o].wk++;
+    if(t.ov) advMap[t.o].ov++;
+    if(t.s==='Дууссан') advMap[t.o].done++;
+    advMap[t.o].pctSum+=(t.pct||0);
+  });
+  const advList=Object.values(advMap).filter(a=>a.wk>0).sort((a,b)=>b.wk-a.wk);
+  if(document.getElementById('wk-adv-count')) document.getElementById('wk-adv-count').textContent=`${advList.length} зөвлөх`;
+  const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  if(document.getElementById('wk-adv-list')){
+    document.getElementById('wk-adv-list').innerHTML=advList.map((a,i)=>{
+      const col=advColors[i%advColors.length];
+      const avg=a.total>0?Math.round(a.pctSum/a.total):0;
+      const bar=Math.round(avg);
+      return `<div class="ar" style="padding:6px 12px;border-bottom:1px solid var(--bd)">
+        <div class="aa" style="background:${col};width:28px;height:28px;font-size:10px;flex-shrink:0">${ini(a.name)}</div>
+        <div style="flex:1;min-width:0;white-space:nowrap">
+          <div class="an" style="font-size:13px">${a.name.split(' ')[0]}</div>
+          <div class="ac" style="font-size:11px">${a.wk} энэ долоо хоногт · ${avg}% дундаж</div>
+        </div>
+        <div class="anum" style="font-size:16px">${a.wk}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Summary
+  const busiest=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return{d,cnt:TASKS.filter(t=>t.due===fmt(d)&&t.s!=='Дууссан').length};}).sort((a,b)=>b.cnt-a.cnt)[0];
+  const dayNames2=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+  const bDayName=busiest&&busiest.cnt>0?`${dayNames2[busiest.d.getDay()]} (${fmtShort(busiest.d)})`:'';
+  const pct2=TASKS.length>0?Math.round(doneTasks.length/TASKS.length*100):0;
+  if(document.getElementById('wk-summary')){
+    document.getElementById('wk-summary').innerHTML=`
+      <p style="margin-bottom:7px">Энэ долоо хоногт <strong>${wk.length} ажил</strong> дуусах хуваарьтай.</p>
+      ${bDayName?`<p style="margin-bottom:7px"><strong>${bDayName}</strong>-нд ${busiest.cnt} ажил дуусна — хамгийн их ачаалалтай өдөр.</p>`:''}
+      <p style="margin-bottom:7px"><strong class="rd">${ov.length} ажил хугацаа хэтэрсэн</strong> — шуурхай анхаарал шаардлагатай.</p>
+      <p>Нийт ажлын тоо <strong>${TASKS.length}</strong> — ${doneTasks.length} дууссан (${pct2}%).</p>`;
+  }
 }
 
 // ӨНӨӨДРИЙН ОГНОО
